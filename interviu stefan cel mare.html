@@ -1,0 +1,402 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; }
+  .scene {
+    background: linear-gradient(180deg, #2a1a0a 0%, #3d2510 40%, #1a0d04 100%);
+    border-radius: var(--border-radius-lg);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    min-height: 900px;
+  }
+  .torches {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: relative;
+    top: 0;
+  }
+  .torch {
+    width: 18px;
+    text-align: center;
+    padding-top: 8px;
+  }
+  .torch-flame {
+    width: 18px;
+    height: 32px;
+    background: radial-gradient(ellipse at 50% 80%, #ff8c00, #ff4500, transparent);
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 1.8s ease-in-out infinite alternate;
+    margin: 0 auto;
+  }
+  .torch-stick {
+    width: 6px;
+    height: 40px;
+    background: #6b3a1f;
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+  @keyframes flicker {
+    0% { transform: scaleX(1) scaleY(1); opacity: 1; }
+    50% { transform: scaleX(0.85) scaleY(1.08); opacity: 0.88; }
+    100% { transform: scaleX(1.1) scaleY(0.95); opacity: 0.95; }
+  }
+  .header-banner {
+    text-align: center;
+    padding: 12px 24px 8px;
+    border-bottom: 1px solid #7a4a1a44;
+  }
+  .show-title {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: #c8902a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .main-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: #f0d080;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #9a7a4a;
+    margin-top: 4px;
+  }
+  .motto-band {
+    background: #1a0d0488;
+    border-top: 1px solid #c8902a33;
+    border-bottom: 1px solid #c8902a33;
+    padding: 10px 32px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: #d4a840;
+    font-size: 13px;
+  }
+  .interview-area {
+    padding: 20px 28px;
+  }
+  .characters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .char-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff0a;
+    border: 0.5px solid #c8902a44;
+    border-radius: var(--border-radius-lg);
+    padding: 10px 14px;
+    flex: 1;
+    max-width: 260px;
+  }
+  .char-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #c8902a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: #2a1505;
+  }
+  .char-info {}
+  .char-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f0d080;
+    line-height: 1.2;
+  }
+  .char-desc {
+    font-size: 11px;
+    color: #9a7a4a;
+    margin-top: 2px;
+  }
+  .qa-block {
+    margin-bottom: 16px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 0.5px solid #c8902a22;
+  }
+  .q-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: #ffffff06;
+  }
+  .q-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #c8902a;
+    letter-spacing: 1px;
+    min-width: 28px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+  .q-speaker {
+    font-size: 11px;
+    color: #9a7a4a;
+    margin-bottom: 2px;
+  }
+  .q-text {
+    font-size: 14px;
+    color: #e8d8b0;
+    line-height: 1.6;
+  }
+  .a-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: #c8902a08;
+    border-top: 0.5px solid #c8902a22;
+  }
+  .a-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8bba4a;
+    letter-spacing: 1px;
+    min-width: 28px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+  .a-speaker {
+    font-size: 11px;
+    color: #6a8a4a;
+    margin-bottom: 2px;
+  }
+  .a-text {
+    font-size: 14px;
+    color: #d8eab8;
+    line-height: 1.6;
+    font-family: var(--font-serif);
+  }
+  .a-text em {
+    color: #c8d890;
+    font-style: normal;
+    font-weight: 500;
+  }
+  .fact-tag {
+    display: inline-block;
+    font-size: 10px;
+    background: #c8902a22;
+    border: 0.5px solid #c8902a55;
+    color: #c8902a;
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+  .closing {
+    margin-top: 20px;
+    background: #ffffff06;
+    border: 0.5px solid #c8902a44;
+    border-radius: var(--border-radius-lg);
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .closing-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: #9a7a4a;
+    font-style: italic;
+  }
+  .seal {
+    margin-top: 10px;
+    font-size: 24px;
+    opacity: 0.7;
+  }
+  .divider {
+    text-align: center;
+    color: #c8902a44;
+    font-size: 18px;
+    margin: 4px 0;
+    letter-spacing: 8px;
+  }
+  .intro-scene {
+    background: #ffffff05;
+    border: 0.5px solid #c8902a33;
+    border-radius: var(--border-radius-lg);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #9a8060;
+    line-height: 1.6;
+    font-style: italic;
+  }
+</style>
+
+<div class="scene">
+  <div class="torches">
+    <div class="torch"><div class="torch-flame"></div><div class="torch-stick"></div></div>
+    <div class="torch"><div class="torch-flame"></div><div class="torch-stick"></div></div>
+  </div>
+
+  <div class="header-banner">
+    <div class="show-title">&#9670; Interviu Peste Timp &#9670;</div>
+    <div class="main-title">Ștefan cel Mare &amp; Sfânt</div>
+    <div class="subtitle">Domn al Moldovei · 1457 – 1504</div>
+  </div>
+
+  <div class="motto-band">
+    ❝ Nu pentru mine am purtat aceste lupte, ci pentru cruce și pentru pământul moștenit de la părinți. ❞
+  </div>
+
+  <div class="interview-area">
+
+    <div class="intro-scene">
+      Scena se petrece în Cetatea Sucevei, anul Domini 1504. Prin ferestrele înguste ale sălii tronului pâlpâie lumina torțelor. Domnitorul — în vestmânt de purpură, cu lanț de aur la piept și sceptrul în mână — primește un reporter sosit parcă din altă lume. Aerul miroase a ceară și a piatră veche.
+    </div>
+
+    <div class="characters">
+      <div class="char-badge">
+        <div class="char-avatar">📜</div>
+        <div class="char-info">
+          <div class="char-name">Dinu David</div>
+          <div class="char-desc">Reporter · Cronicar al vremurilor noi</div>
+        </div>
+      </div>
+      <div class="char-badge">
+        <div class="char-avatar">⚔️</div>
+        <div class="char-info">
+          <div class="char-name">Ștefan, Voievod</div>
+          <div class="char-desc">Domn al Moldovei · Apărător al credinței</div>
+        </div>
+      </div>
+    </div>
+    <!-- Q1 -->
+    <div class="qa-block">
+      <div class="q-row">
+        <div class="q-label">Î.</div>
+        <div>
+          <div class="q-speaker">Dinu David, reporter:</div>
+          <div class="q-text">Măria Ta, cu ce gând ați purtat atâtea lupte împotriva Imperiului Otoman? Nu vă era teamă de o putere atât de covârșitoare?</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="a-label">R.</div>
+        <div>
+          <div class="a-speaker">Ștefan Voievod:</div>
+          <div class="a-text">Teamă? Un domn care tremură nu e domn, e slujitor al fricii. <em>Moldova mea</em> era poarta creștinătății — dacă eu cedez, cade toată Europa în urma mea. Am purtat <em>patruzeci și șapte de bătălii</em>, și în cele mai multe am biruit, nu pentru slavă, ci pentru că nu am avut altă alegere. Turcul venea cu sute de mii; eu cu o oaste mică, dar cu inimă mare și cu păduri prietenoase.<br><br>La <em>Vaslui, în 1475</em>, i-am zdrobit cu ajutorul lui Dumnezeu — era cea mai mare oaste pe care o trimisese Sultanul Mehmed al II-lea spre nord. </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-block">
+      <div class="q-row">
+        <div class="q-label">Î.</div>
+        <div>
+          <div class="q-speaker">Dinu David:</div>
+          <div class="q-text">Care a fost cea mai importantă victorie a Măriei Voastre? Și care — cea mai grea înfrângere?</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="a-label">R.</div>
+        <div>
+          <div class="a-speaker">Ștefan, cu un zâmbet rar:</div>
+          <div class="a-text">Cea mai mare victorie — <em>Bătălia de la Vaslui</em>, pe 10 ianuarie 1475. Vântul, ceața, terenul mlăștinos — totul a lucrat cu noi împotriva oastei lui Hadâm Suleiman Pașa. Cronicile zic că au căzut acolo zeci de mii. Papa Sixt al IV-lea m-a numit atunci <em>„atletul lui Hristos"</em>. <br><br>Cea mai grea? <em>Războieni, 1476.</em> Am pierdut mulți viteji acolo. Am construit o mănăstire ca să le cinstesc memoria. Dar nu m-am oprit — m-am retras, am refăcut oastea, și am continuat.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-block">
+      <div class="q-row">
+        <div class="q-label">Î.</div>
+        <div>
+          <div class="q-speaker">Dinu David:</div>
+          <div class="q-text">Ce ați dorit cu adevărat pentru țara Măriei Voastre? Dincolo de războaie, ce vis ați purtat?</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="a-label">R.</div>
+        <div>
+          <div class="a-speaker">Ștefan:</div>
+          <div class="a-text">Am dorit o Moldovă <em>în pace, în credință și în dreptate.</em> De aceea am ridicat biserici și mănăstiri — nu ca podoabă, ci ca mărturie. <em>Peste patruzeci și patru de biserici și mănăstiri</em> am zidit în domnia mea. Fiecare victorie — o biserică. Era mulțumirea mea față de Dumnezeu și datoria mea față de popor.<br><br>Voiam negustorii să umble liberi pe drumuri, plugarul să-și lucreze pământul fără frică, și boierii să știe că legea e mai presus de capriciul lor.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-block">
+      <div class="q-row">
+        <div class="q-label">Î.</div>
+        <div>
+          <div class="q-speaker">Dinu David:</div>
+          <div class="q-text">Cum ați reușit să conduceți Moldova <em>47 de ani</em> — cel mai lung domn al ei — într-o epocă atât de turbulentă?</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="a-label">R.</div>
+        <div>
+          <div class="a-speaker">Ștefan:</div>
+          <div class="a-text">Nu am stat în palat așteptând veștile — am fost <em>eu însumi pe câmpul de luptă.</em> Un domn care nu-și riscă viața alături de ostași nu merită să-i conducă. <br><br>Dar tot la fel de important a fost că am știut <em>când să fac pace și când să lupt.</em> Am plătit tribut turcilor când nu am avut altă cale, am căutat aliați la Polonia, Ungaria, Veneția. Diplomația și sabia merg mână în mână — cine știe doar una din ele, pierde.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-block">
+      <div class="q-row">
+        <div class="q-label">Î.</div>
+        <div>
+          <div class="q-speaker">Dinu David:</div>
+          <div class="q-text">Și în final, Măria Ta — ce mesaj ați transmite tinerilor de astăzi, care trăiesc în cu totul altă lume?</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="a-label">R.</div>
+        <div>
+          <div class="a-speaker">Ștefan:</div>
+          <div class="a-text">Le-aș spune să nu uite <em>de unde vin.</em> Un om fără rădăcini e ca un stejar fără pământ — cade la primul vânt. Cunoașteți-vă istoria, nu ca o poveste tristă, ci ca o lecție de supraviețuire și demnitate.<br><br>Și să știe că <em>frica e cel mai periculos dușman</em> — nu armata vrăjmașă, nu sărăcia, ci frica de a face ceea ce e drept. Eu am trăit cu sabia în mână, dar și cu credința în inimă. Găsiți-vă și voi sabia voastră — fie ea o carte, o meserie, o idee — și purtați-o cu cinste.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <!-- IMAGINEA 1 — Portretul lui Ștefan cel Mare -->
+<div style="text-align: center; margin: 16px 0;">
+  <img 
+    src="https://cdn.adh.reperio.news/image-c/cdb97d3b-516a-4193-a251-9b1221f641fa/index.jpeg?p=a%3D1%26co%3D1.05%26w%3D700%26h%3D750%26r%3Dcontain%26f%3Dwebp" 
+    alt="Portretul lui Ștefan cel Mare"
+    style="width: 180px; height: 220px; object-fit: cover; border-radius: 8px; border: 2px solid #c8902a;"
+  />
+  <p style="font-size: 12px; color: #9a7a4a; margin-top: 6px; font-style: italic;">
+    Ștefan cel Mare, Domn al Moldovei (1457–1504)
+  </p>
+</div>
+
+<!-- IMAGINEA 2 — Cetatea Sucevei -->
+<div style="text-align: center; margin: 16px 0;">
+  <img 
+    src="https://hecross.net/wp-content/uploads/2023/03/51-990x554.jpg" 
+    alt="Cetatea de Scaun a Sucevei"
+    style="width: 100%; max-width: 480px; height: 200px; object-fit: cover; border-radius: 8px; border: 1px solid #c8902a44;"
+  />
+</div>
+
+<!-- IMAGINEA 3 — Bătălia de la Vaslui -->
+<div style="text-align: center; margin: 16px 0;">
+  <img 
+    src="https://doxologia.ro/sites/default/files/imagine/2010/07/vaslui.jpg" 
+    alt="Bătălia de la Vaslui 1475"
+    style="width: 100%; max-width: 480px; height: 200px; object-fit: cover; border-radius: 8px; border: 1px solid #c8902a44;"
+  />
+  <p style="font-size: 12px; color: #9a7a4a; margin-top: 6px; font-style: italic;">
+    Bătălia de la Vaslui, 10 ianuarie 1475
+  </p>
+</div>
+    </div>
